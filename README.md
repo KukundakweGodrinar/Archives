@@ -1,39 +1,64 @@
-# react-router
+# resolve-pathname [![Travis][build-badge]][build] [![npm package][npm-badge]][npm]
 
-Declarative routing for [React](https://facebook.github.io/react).
+[build-badge]: https://img.shields.io/travis/mjackson/resolve-pathname/master.svg?style=flat-square
+[build]: https://travis-ci.org/mjackson/resolve-pathname
+[npm-badge]: https://img.shields.io/npm/v/resolve-pathname.svg?style=flat-square
+[npm]: https://www.npmjs.org/package/resolve-pathname
+
+[resolve-pathname](https://www.npmjs.com/package/resolve-pathname) resolves URL pathnames identical to the way browsers resolve the pathname of an `<a href>` value. The goals are:
+
+- 100% compatibility with browser pathname resolution
+- Pure JavaScript implementation (no DOM dependency)
 
 ## Installation
 
 Using [npm](https://www.npmjs.com/):
 
-    $ npm install --save react-router
+    $ npm install --save resolve-pathname
 
-**Note:** This package provides the core routing functionality for React Router, but you might not want to install it directly. If you are writing an application that will run in the browser, you should instead install `react-router-dom`. Similarly, if you are writing a React Native application, you should instead install `react-router-native`. Both of those will install `react-router` as a dependency.
-
-Then with a module bundler like [webpack](https://webpack.github.io/), use as you would anything else:
+Then, use as you would anything else:
 
 ```js
 // using ES6 modules
-import { Router, Route, Switch } from "react-router";
+import resolvePathname from 'resolve-pathname';
 
 // using CommonJS modules
-var Router = require("react-router").Router;
-var Route = require("react-router").Route;
-var Switch = require("react-router").Switch;
+var resolvePathname = require('resolve-pathname');
 ```
 
 The UMD build is also available on [unpkg](https://unpkg.com):
 
 ```html
-<script src="https://unpkg.com/react-router/umd/react-router.min.js"></script>
+<script src="https://unpkg.com/resolve-pathname"></script>
 ```
 
-You can find the library on `window.ReactRouter`.
+You can find the library on `window.resolvePathname`.
 
-## Issues
+## Usage
 
-If you find a bug, please file an issue on [our issue tracker on GitHub](https://github.com/ReactTraining/react-router/issues).
+```js
+import resolvePathname from 'resolve-pathname';
 
-## Credits
+// Simply pass the pathname you'd like to resolve. Second
+// argument is the path we're coming from, or the current
+// pathname. It defaults to "/".
+resolvePathname('about', '/company/jobs'); // /company/about
+resolvePathname('../jobs', '/company/team/ceo'); // /company/jobs
+resolvePathname('about'); // /about
+resolvePathname('/about'); // /about
 
-React Router is built and maintained by [React Training](https://reacttraining.com).
+// Index paths (with a trailing slash) are also supported and
+// work the same way as browsers.
+resolvePathname('about', '/company/info/'); // /company/info/about
+
+// In browsers, it's easy to resolve a URL pathname relative to
+// the current page. Just use window.location! e.g. if
+// window.location.pathname == '/company/team/ceo' then
+resolvePathname('cto', window.location.pathname); // /company/team/cto
+resolvePathname('../jobs', window.location.pathname); // /company/jobs
+```
+
+## Prior Work
+
+- [url.resolve](https://nodejs.org/api/url.html#url_url_resolve_from_to) - node's `url.resolve` implementation for full URLs
+- [resolve-url](https://www.npmjs.com/package/resolve-url) - A DOM-dependent implementation of the same algorithm
