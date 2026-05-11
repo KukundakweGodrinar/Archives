@@ -1,64 +1,55 @@
-# resolve-pathname [![Travis][build-badge]][build] [![npm package][npm-badge]][npm]
+# Lost and Found System
 
-[build-badge]: https://img.shields.io/travis/mjackson/resolve-pathname/master.svg?style=flat-square
-[build]: https://travis-ci.org/mjackson/resolve-pathname
-[npm-badge]: https://img.shields.io/npm/v/resolve-pathname.svg?style=flat-square
-[npm]: https://www.npmjs.org/package/resolve-pathname
+This is a web application for a lost and found system where users can report lost items and find items that have been reported as found.
 
-[resolve-pathname](https://www.npmjs.com/package/resolve-pathname) resolves URL pathnames identical to the way browsers resolve the pathname of an `<a href>` value. The goals are:
+## Project Structure
 
-- 100% compatibility with browser pathname resolution
-- Pure JavaScript implementation (no DOM dependency)
-
-## Installation
-
-Using [npm](https://www.npmjs.com/):
-
-    $ npm install --save resolve-pathname
-
-Then, use as you would anything else:
-
-```js
-// using ES6 modules
-import resolvePathname from 'resolve-pathname';
-
-// using CommonJS modules
-var resolvePathname = require('resolve-pathname');
+```
+lost-and-found-frontend
+├── public
+│   └── index.html          # Main HTML file
+├── src
+│   ├── assets
+│   │   └── styles
+│   │       └── main.css    # Main CSS styles
+│   ├── components
+│   │   └── Header.jsx      # Header component
+│   ├── pages
+│   │   └── Home.jsx        # Home page component
+│   ├── App.jsx             # Main App component
+│   └── index.jsx           # Entry point for the React application
+├── package.json             # npm configuration file
+└── README.md                # Project documentation
 ```
 
-The UMD build is also available on [unpkg](https://unpkg.com):
+## Getting Started
 
-```html
-<script src="https://unpkg.com/resolve-pathname"></script>
-```
+To get started with the project, follow these steps:
 
-You can find the library on `window.resolvePathname`.
+1. **Clone the repository:**
+   ```
+   git clone <repository-url>
+   cd lost-and-found-frontend
+   ```
 
-## Usage
+2. **Install dependencies:**
+   ```
+   npm install
+   ```
 
-```js
-import resolvePathname from 'resolve-pathname';
+3. **Run the application:**
+   ```
+   npm start
+   ```
 
-// Simply pass the pathname you'd like to resolve. Second
-// argument is the path we're coming from, or the current
-// pathname. It defaults to "/".
-resolvePathname('about', '/company/jobs'); // /company/about
-resolvePathname('../jobs', '/company/team/ceo'); // /company/jobs
-resolvePathname('about'); // /about
-resolvePathname('/about'); // /about
+The application will be available at `http://localhost:3000`.
 
-// Index paths (with a trailing slash) are also supported and
-// work the same way as browsers.
-resolvePathname('about', '/company/info/'); // /company/info/about
+## Features
 
-// In browsers, it's easy to resolve a URL pathname relative to
-// the current page. Just use window.location! e.g. if
-// window.location.pathname == '/company/team/ceo' then
-resolvePathname('cto', window.location.pathname); // /company/team/cto
-resolvePathname('../jobs', window.location.pathname); // /company/jobs
-```
+- Users can report lost items.
+- Users can browse found items.
+- User-friendly interface with a responsive design.
 
-## Prior Work
+## Contributing
 
-- [url.resolve](https://nodejs.org/api/url.html#url_url_resolve_from_to) - node's `url.resolve` implementation for full URLs
-- [resolve-url](https://www.npmjs.com/package/resolve-url) - A DOM-dependent implementation of the same algorithm
+Contributions are welcome! Please open an issue or submit a pull request for any enhancements or bug fixes.
